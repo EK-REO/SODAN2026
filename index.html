@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI時代の個人不動産業の新しい常識</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+        
+        .header h1 {
+            font-size: 48px;
+            color: #ffffff;
+            margin-bottom: 16px;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+        }
+        
+        .header p {
+            color: #f3f4f6;
+            font-size: 20px;
+            font-weight: 500;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .category {
+            border-radius: 20px;
+            padding: 32px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .category:nth-child(1) { animation-delay: 0.1s; }
+        .category:nth-child(2) { animation-delay: 0.2s; }
+        .category:nth-child(3) { animation-delay: 0.3s; }
+        .category:nth-child(4) { animation-delay: 0.4s; }
+        .category:nth-child(5) { animation-delay: 0.5s; }
+        
+        .category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+        
+        .category-1 {
+            border-left: 6px solid #3182ce;
+        }
+        
+        .category-2 {
+            border-left: 6px solid #38a169;
+        }
+        
+        .category-3 {
+            border-left: 6px solid #d69e2e;
+        }
+        
+        .category-4 {
+            border-left: 6px solid #e53e3e;
+        }
+        
+        .category-5 {
+            border-left: 6px solid #805ad5;
+        }
+        
+        .category h2 {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        
+        .category h2 .icon {
+            font-size: 32px;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1));
+        }
+        
+        .card {
+            background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.1) 0%, rgba(41, 128, 185, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .card:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transform: translateX(8px);
+            border-color: #3498db;
+        }
+        
+        .card:hover::before {
+            opacity: 1;
+        }
+        
+        .card.selected {
+            border-color: #3498db;
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+            transform: scale(1.03);
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .card-number {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 900;
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.4);
+        }
+        
+        .card-content {
+            flex: 1;
+        }
+        
+        .card-title {
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+        
+        .card-desc {
+            font-size: 14px;
+            color: #6b7280;
+            line-height: 1.5;
+        }
+        
+        .features {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            border-left: 6px solid #3498db;
+            animation: fadeInUp 0.8s ease-out;
+            animation-delay: 0.6s;
+            animation-fill-mode: both;
+            margin-bottom: 50px;
+        }
+        
+        .features h2 {
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 32px;
+            font-weight: 700;
+            text-align: center;
+            padding-bottom: 16px;
+            border-bottom: 3px solid #3498db;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #e8f4f8 0%, #d4e9f7 100%);
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 2px solid #3498db;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+            border-color: #2980b9;
+        }
+        
+        .feature-card h3 {
+            color: #2c3e50;
+            margin-bottom: 12px;
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .feature-card h3 .icon {
+            font-size: 28px;
+        }
+        
+        .feature-card p {
+            font-size: 15px;
+            color: #34495e;
+            line-height: 1.6;
+        }
+        
+        .quote-box {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            border-left: 6px solid #e53e3e;
+            animation: fadeInUp 0.8s ease-out;
+            animation-delay: 0.7s;
+            animation-fill-mode: both;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .quote-box::before {
+            content: '"';
+            font-size: 80px;
+            position: absolute;
+            top: 10px;
+            left: 30px;
+            color: rgba(229, 62, 62, 0.2);
+            font-family: Georgia, serif;
+        }
+        
+        .quote-box p {
+            font-size: 22px;
+            color: #2c3e50;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+            padding-left: 40px;
+            font-weight: 500;
+        }
+        
+        .qa-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            border-left: 6px solid #805ad5;
+            animation: fadeInUp 0.8s ease-out;
+            animation-delay: 0.8s;
+            animation-fill-mode: both;
+            margin-bottom: 50px;
+        }
+        
+        .qa-section h2 {
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 32px;
+            font-weight: 700;
+            text-align: center;
+            padding-bottom: 16px;
+            border-bottom: 3px solid #805ad5;
+        }
+        
+        .qa-item {
+            background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-left: 4px solid #ed8936;
+            transition: all 0.3s ease;
+        }
+        
+        .qa-item:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transform: translateX(5px);
+        }
+        
+        .qa-question {
+            font-weight: 700;
+            color: #2c3e50;
+            font-size: 18px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .qa-question::before {
+            content: 'Q';
+            background: #ed8936;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        
+        .qa-answer {
+            font-size: 15px;
+            color: #4a5568;
+            line-height: 1.7;
+            padding-left: 40px;
+        }
+        
+        .text-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            border-left: 6px solid #38a169;
+            animation: fadeInUp 0.8s ease-out;
+            animation-delay: 0.9s;
+            animation-fill-mode: both;
+            margin-bottom: 50px;
+        }
+        
+        .text-section h2 {
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 32px;
+            font-weight: 700;
+            text-align: center;
+            padding-bottom: 16px;
+            border-bottom: 3px solid #38a169;
+        }
+        
+        .text-box {
+            background: linear-gradient(135deg, #e6f7ed 0%, #d4f4dd 100%);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            border-left: 4px solid #38a169;
+        }
+        
+        .text-box-title {
+            font-weight: 700;
+            color: #2c3e50;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+        
+        .text-box p {
+            font-size: 15px;
+            color: #4a5568;
+            line-height: 1.7;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 14px;
+            color: #f3f4f6;
+            animation: fadeIn 1s ease-out;
+            animation-delay: 1s;
+            animation-fill-mode: both;
+        }
+        
+        .footer p {
+            margin: 8px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 10px;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .header h1 {
+                font-size: 32px;
+            }
+            
+            .header p {
+                font-size: 16px;
+            }
+            
+            .category {
+                padding: 24px;
+            }
+            
+            .features, .quote-box, .qa-section, .text-section {
+                padding: 28px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .quote-box p {
+                font-size: 18px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .category h2 {
+                font-size: 20px;
+            }
+            
+            .features h2, .qa-section h2, .text-section h2 {
+                font-size: 24px;
+            }
+            
+            .quote-box p {
+                font-size: 16px;
+                padding-left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>不動産の常識をアップデートする</h1>
+            <p>判断を預かる仕事としての不動産業</p>
+        </div>
+
+        <div class="grid">
+            <!-- 判断を預かる仕事 -->
+            <div class="category category-1">
+                <h2><span class="icon">🎯</span>判断を預かる仕事</h2>
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">1</div>
+                        <div class="card-content">
+                            <div class="card-title">判断を一緒に引き受ける</div>
+                            <div class="card-desc">顧客の人生に関わる重要な判断を共に担う</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">2</div>
+                        <div class="card-content">
+                            <div class="card-title">説明できる判断が大事</div>
+                            <div class="card-desc">後から振り返っても納得できる判断プロセス</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">3</div>
+                        <div class="card-content">
+                            <div class="card-title">最終判断は「人」が支える</div>
+                            <div class="card-desc">技術は補助、決断と責任は専門家が担う</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 急がせない支援 -->
+            <div class="category category-2">
+                <h2><span class="icon">⏰</span>急がせない支援</h2>
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">4</div>
+                        <div class="card-content">
+                            <div class="card-title">今日は決めなくていい</div>
+                            <div class="card-desc">顧客が納得できるタイミングを優先</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">5</div>
+                        <div class="card-content">
+                            <div class="card-title">今やらない方がいい時もある</div>
+                            <div class="card-desc">短期取引より長期的な関係性を重視</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">6</div>
+                        <div class="card-content">
+                            <div class="card-title">売らない提案も価値</div>
+                            <div class="card-desc">無理のない合意形成をサポート</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 判断を支えるための準備 -->
+            <div class="category category-3">
+                <h2><span class="icon">⚙️</span>判断を支えるための準備</h2>
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">7</div>
+                        <div class="card-content">
+                            <div class="card-title">情報は事前に整理</div>
+                            <div class="card-desc">相場・事例・法規の高速整理</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">8</div>
+                        <div class="card-content">
+                            <div class="card-title">技術よりプロセス</div>
+                            <div class="card-desc">比較表・選択肢の見える化</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">9</div>
+                        <div class="card-content">
+                            <div class="card-title">整理は道具、決めるのは人</div>
+                            <div class="card-desc">効率化は判断を支えるための準備</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 当事者に寄り添う姿勢 -->
+            <div class="category category-4">
+                <h2><span class="icon">🤝</span>当事者に寄り添う姿勢</h2>
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">10</div>
+                        <div class="card-content">
+                            <div class="card-title">相手の事情が最優先</div>
+                            <div class="card-desc">事情・感情・背景を丁寧に聴く</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">11</div>
+                        <div class="card-content">
+                            <div class="card-title">リスクを翻訳して伝える</div>
+                            <div class="card-desc">専門知識をわかりやすく説明</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">12</div>
+                        <div class="card-content">
+                            <div class="card-title">仲介＝人生判断の伴走</div>
+                            <div class="card-desc">人生の重要局面を支える伴走者</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 小さく速く深く -->
+            <div class="category category-5">
+                <h2><span class="icon">⚡</span>小さく速く深く</h2>
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">13</div>
+                        <div class="card-content">
+                            <div class="card-title">個人事務所だから速い</div>
+                            <div class="card-desc">個人事務所ならではの機動力とスピード</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">14</div>
+                        <div class="card-content">
+                            <div class="card-title">専門特化で深く支援</div>
+                            <div class="card-desc">狭く深い専門性で質の高いサービス</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">15</div>
+                        <div class="card-content">
+                            <div class="card-title">地域の暗黙知が武器</div>
+                            <div class="card-desc">データに表れない地域情報の価値</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7つの新しい常識 -->
+        <div class="features">
+            <h2>7つの新しい常識</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3><span class="icon">⚙️</span>整理は道具、決めるのは人</h3>
+                    <p>技術は裏方として情報整理を担い、最終的な決断と責任は人が担う</p>
+                </div>
+                <div class="feature-card">
+                    <h3><span class="icon">🤝</span>仲介＝人生判断の伴走</h3>
+                    <p>単なる取引ではなく、人生の重要局面における判断を支える</p>
+                </div>
+                <div class="feature-card">
+                    <h3><span class="icon">🚫</span>売らない提案も価値</h3>
+                    <p>今すぐ動かない選択肢も含めて、最適なタイミングを提案</p>
+                </div>
+                <div class="feature-card">
+                    <h3><span class="icon">🕐</span>関係の寿命を重視</h3>
+                    <p>短期的な取引より、長期的な信頼関係の構築を優先</p>
+                </div>
+                <div class="feature-card">
+                    <h3><span class="icon">📍</span>地域の暗黙知が武器</h3>
+                    <p>データベースに載らない地域の細かな情報が差別化要因</p>
+                </div>
+                <div class="feature-card">
+                    <h3><span class="icon">⚡</span>個人事務所だから速い</h3>
+                    <p>組織の制約がない個人事務所ならではの意思決定の速さ</p>
+                </div>
+                <div class="feature-card">
+                    <h3><span class="icon">🎯</span>専門特化で深く支援</h3>
+                    <p>広く浅くではなく、特定分野で深い専門性を提供</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 引用文 -->
+        <div class="quote-box">
+            <p>今日ここで結論を出す必要はありません。まずは、何を決めるのかだけ一緒に整えていきましょう。</p>
+        </div>
+
+        <!-- よくある質問 -->
+        <div class="qa-section">
+            <h2>よくある質問</h2>
+            
+            <div class="qa-item">
+                <div class="qa-question">他の管理会社・不動産会社と何が違うの？</div>
+                <div class="qa-answer">
+                    最新の資料を並べることよりも、「今、決めるべきか／決めない方がいいか」を事情に合わせて整理する点です。短期的に"正しい選択"より、後で説明できる判断を大切にしています。
+                </div>
+            </div>
+            
+            <div class="qa-item">
+                <div class="qa-question">AIやデータは使っているの？</div>
+                <div class="qa-answer">
+                    調査や整理には使いますが、説明や判断は必ず人が責任を持って行います。技術よりも、決め方のプロセスを大切にしています。
+                </div>
+            </div>
+            
+            <div class="qa-item">
+                <div class="qa-question">すぐ結論を出さなくても大丈夫？</div>
+                <div class="qa-answer">
+                    はい。急がない方が良い場合は、そうお伝えします。無理のない判断ができるよう、結論を急がせない姿勢を大切にしています。
+                </div>
+            </div>
+        </div>
+
+        <!-- 当事務所の姿勢 -->
+        <div class="text-section">
+            <h2>当事務所の姿勢</h2>
+            
+            <div class="text-box">
+                <div class="text-box-title">基本の考え方</div>
+                <p>
+                    私は不動産を「売る仕事」ではなく、判断を一緒に引き受ける仕事だと考えています。相場や制度は事前に整理し、今やるべきか、やらないべきかを事情に合わせて正直にお伝えします。
+                </p>
+            </div>
+            
+            <div class="text-box">
+                <div class="text-box-title">大切にしていること</div>
+                <p>
+                    不動産で本当に難しいのは、情報集めではなくどう決めるかです。売る・買う・直す・何もしない――どの判断も、生活や資産に長く影響します。事情や不安、背景を踏まえ、納得して決められる状態を整えることを大切にしています。今すぐ動かない方が良い場合は、そうお伝えします。短期的な取引より、長く相談できる関係を重視しています。
+                </p>
+            </div>
+            
+            <div class="text-box">
+                <div class="text-box-title">対面でお伝えしていること</div>
+                <p>
+                    不動産を売る仕事というより、判断を一緒に引き受ける仕事だと思っています。調べ物や比較は事前に整えますが、最終的な判断は事情を踏まえて一緒に考えます。
+                </p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 ＥＮＤＯ不動産事務所 All Rights Reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleCard(element) {
+            const allCards = document.querySelectorAll('.card');
+            allCards.forEach(card => {
+                if (card !== element) {
+                    card.classList.remove('selected');
+                }
+            });
+            element.classList.toggle('selected');
+        }
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
